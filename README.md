@@ -1,38 +1,61 @@
 # The Sound of Data
 
-Progetto di gruppo per l'esame di **Principi e modelli della percezione**.
+Progetto per l’esame di **Principi e modelli della percezione**.
 
 ## Obiettivo
 
-A partire da un dataset di brani musicali estratti da Spotify, ciascuno corredato da caratteristiche sonore e musicali e associato a uno specifico genere, il progetto si propone di analizzare il modo in cui i brani possono essere organizzati e raggruppati sulla base delle loro proprietà audio.
+Il progetto analizza come i brani musicali possano essere raggruppati sulla base delle loro caratteristiche audio.
 
-In particolare, l'obiettivo è indagare se la suddivisione dei brani in generi musicali rispecchi una struttura riconoscibile, basata su caratteristiche musicali e acustiche misurabili, oppure se sia il risultato di un processo di categorizzazione cognitiva e percettiva operato dalla mente umana.
+La domanda di ricerca è:
 
-Attraverso l'applicazione di tecniche di clustering, si intende individuare gruppi di brani caratterizzati da proprietà sonore simili, considerando variabili come danceability, energy, valence, acousticness e tempo, senza utilizzare direttamente il genere musicale nella fase di raggruppamento.
+> **È possibile individuare gruppi di brani musicalmente simili usando le caratteristiche audio, senza fornire in anticipo il genere musicale?**
 
-I risultati ottenuti verranno successivamente analizzati e confrontati con i generi musicali originali, al fine di individuare eventuali corrispondenze o discrepanze tra le caratteristiche oggettive dei brani e la loro classificazione.
+Per rispondere, analizziamo le caratteristiche audio dei brani, raggruppiamo i generi in famiglie sulla base dei loro profili e applichiamo K-Means ai singoli brani. Confrontiamo poi i cluster ottenuti con le etichette originali presenti nel dataset.
 
-Il progetto mira quindi a comprendere come le caratteristiche sonore possano contribuire all'organizzazione della musica in categorie e quale relazione esista tra la struttura dei dati e i processi di percezione e categorizzazione umana.
+L’analisi misura le somiglianze nello spazio delle feature selezionate. Non misura direttamente i giudizi degli ascoltatori e non permette, da sola, di trarre conclusioni sui processi cognitivi o percettivi umani.
 
 ## Dataset
 
-Dataset di partenza: [Spotify Tracks Dataset – Kaggle](https://www.kaggle.com/datasets/saichaitanyareddyai/spotify-tracks-dataset-audio-features).
+Abbiamo utilizzato lo [Spotify Tracks Dataset disponibile su Kaggle](https://www.kaggle.com/datasets/saichaitanyareddyai/spotify-tracks-dataset-audio-features). Il notebook scarica il dataset con `kagglehub` e carica il file `spotify-tracks-dataset-detailed.csv`.
 
+Dopo la rimozione dei duplicati esatti, il dataset analizzato comprende 113.550 righe, 89.741 brani distinti e 114 generi. Alcuni brani sono associati a più generi.
 
-## Struttura
+## Risultati in breve
+
+Per il clustering dei generi abbiamo usato profili audio mediani e clustering gerarchico. Abbiamo scelto K=10 per esplorare una suddivisione dettagliata, pur rilevando che la silhouette e l’indice Davies-Bouldin favoriscono K=3.
+
+Per il clustering dei singoli brani abbiamo usato nove caratteristiche audio standardizzate. K=7 è stato scelto per l’interpretazione esplorativa; K=2 ottiene la silhouette più alta tra i valori analizzati (0,2628 contro 0,1947 per K=7). Questo suggerisce che i cluster non sono nettamente separati.
+
+Sui brani associati a un solo genere, K=7 ottiene AMI 0,1865, rispetto a 0,0824 per K=2. Il confronto con le etichette originali mostra affinità parziali, non una corrispondenza completa tra cluster e generi.
+
+## Struttura del repository
 
 ```text
-
+.
+├── README.md
+├── The_Sound_of_Data_notebook.ipynb
+├── data/
+│   └── README.md
+├── figures/
+│   └── grafici/
+│       └── README.md
+└── presentation/
+    └── README.md
 ```
+
+- `The_Sound_of_Data_notebook.ipynb`: notebook con preparazione dei dati, analisi esplorativa, clustering e interpretazione dei risultati.
+- `data/README.md`: documentazione dettagliata del dataset e delle analisi.
+- `figures/grafici/`: cartella destinata ai grafici esportati dal notebook.
+- `presentation/`: cartella destinata alla presentazione finale.
+
+Il dataset viene scaricato dal notebook da Kaggle; non è incluso nel repository.
 
 ## Notebook
 
-Il notebook è organizzato per documentare:
-- descrizione e controllo del dataset;
-- pulizia e analisi esplorativa;
-- selezione delle feature e valutazione della normalizzazione;
-- applicazione e valutazione dell'algoritmo scelto;
-- interpretazione dei risultati e conclusioni.
+[Apri il notebook su GitHub](The_Sound_of_Data_notebook.ipynb) · [Aprilo in Google Colab](https://colab.research.google.com/drive/1ppyqCIAO624wdfCBgbNIaciwvWrFF93q).
 
-## Apri il progetto su Google Colab
-[![Apri in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ppyqCIAO624wdfCBgbNIaciwvWrFF93q)
+## Limiti
+
+I risultati dipendono dalle nove feature audio selezionate, dalla standardizzazione e dalla scelta del numero di cluster. K-Means utilizza distanze euclidee e i punteggi silhouette indicano una separazione limitata, soprattutto per K=7.
+
+Le etichette di genere possono essere multiple; per questo alcune percentuali descrivono associazioni brano-genere, non brani esclusivi per categoria. Le prime due componenti PCA spiegano il 47,99% della varianza e mostrano solo una proiezione dei dati. Il dataset non contiene valutazioni dirette di somiglianza fornite da ascoltatori.
