@@ -35,4 +35,4 @@ Il notebook è organizzato per documentare:
 - interpretazione dei risultati e conclusioni.
 
 ## Apri il progetto su Google Colab
-[![Apri in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1NvIvWFx1nuCcdTKpMl1yHLgQhNi6oF6M)
+[![Apri in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ppyqCIAO624wdfCBgbNIaciwvWrFF93q)
