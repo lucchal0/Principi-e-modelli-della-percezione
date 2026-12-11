@@ -52,7 +52,7 @@ Il dataset viene scaricato dal notebook da Kaggle; non è incluso nel repository
 
 ## Notebook
 
-[Apri il notebook su GitHub](The_Sound_of_Data_notebook.ipynb) · [Aprilo in Google Colab](https://colab.research.google.com/drive/1ppyqCIAO624wdfCBgbNIaciwvWrFF93q).
+[Aprilo in Google Colab](https://colab.research.google.com/drive/1UIBYzDmLtHwEHjKpNptIHOul7MxNuXfc).
 
 ## Limiti
 
